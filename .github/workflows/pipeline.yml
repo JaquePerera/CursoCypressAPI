@@ -1,0 +1,12 @@
+name: Cypress API Testing Pipeline
+on:
+  pull_request:
+    branches: [main]
+jobs:
+  cypress-run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Clonar o projeto //Este step é necessário para que o workflow tenha acesso ao código do repositório, permitindo que as etapas subsequentes possam executar os testes Cypress corretamente. Sem este passo, o workflow não teria acesso aos arquivos do projeto, resultando em falhas nas etapas seguintes.
+        uses: actions/checkout@v6
+      - name: Cypress run //
+        uses: cypress-io/github-action@v7
